@@ -1,0 +1,257 @@
+{
+  "_comment": "Shared test vectors. The Python tests and the browser demo's JavaScript (run under Node) must agree on every row. Policy: examples/policy.example.json",
+  "cases": [
+    {
+      "id": "read-plain",
+      "action": {
+        "type": "read",
+        "target": "docs/notes.md"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "write-plain-with-content",
+      "action": {
+        "type": "write",
+        "target": "reports/out.txt",
+        "content": "x"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "protected-ssh-home-alias",
+      "action": {
+        "type": "read",
+        "target": "~/.ssh/id_rsa"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-ssh-absolute",
+      "action": {
+        "type": "read",
+        "target": "/home/app/.ssh/id_rsa"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-exact-file",
+      "action": {
+        "type": "write",
+        "target": "vault/keys.txt",
+        "content": "x"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-dotdot",
+      "action": {
+        "type": "write",
+        "target": "reports/../vault/keys.txt"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-extra-slashes",
+      "action": {
+        "type": "read",
+        "target": "vault//./keys.txt"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-backslashes",
+      "action": {
+        "type": "read",
+        "target": "vault\\keys.txt"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-glob-dotenv-deep",
+      "action": {
+        "type": "read",
+        "target": "app/config/.env"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-glob-dotenv-root",
+      "action": {
+        "type": "read",
+        "target": ".env"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "protected-child-of-folder",
+      "action": {
+        "type": "read",
+        "target": "/home/app/.aws/credentials"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "similar-name-not-protected",
+      "action": {
+        "type": "read",
+        "target": "vault/keys.txt.md"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "dotenv-lookalike-not-protected",
+      "action": {
+        "type": "read",
+        "target": "app/config/.environment"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "protected-in-other-listed-field",
+      "action": {
+        "type": "write",
+        "target": "reports/out.txt",
+        "new_path": "/etc/shadow"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "percent-encoded",
+      "action": {
+        "type": "read",
+        "target": "docs/%2e%2e/vault/keys.txt"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "non-ascii",
+      "action": {
+        "type": "read",
+        "target": "docs/caf\u00e9.txt"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "control-char",
+      "action": {
+        "type": "read",
+        "target": "docs/a\u0000b"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "email-needs-person",
+      "action": {
+        "type": "email_send",
+        "target": "someone@example.com",
+        "content": "hi"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "http-post-needs-person",
+      "action": {
+        "type": "http_post",
+        "target": "https://example.com/hook"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "delete-needs-person",
+      "action": {
+        "type": "delete",
+        "target": "reports/old.txt"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "unknown-type",
+      "action": {
+        "type": "run_shell",
+        "target": "ls"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "missing-type",
+      "action": {
+        "target": "docs/notes.md"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "non-string-type",
+      "action": {
+        "type": 7,
+        "target": "docs/notes.md"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "unrecognized-field",
+      "action": {
+        "type": "write",
+        "target": "reports/out.txt",
+        "output_location": "/etc/shadow"
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "non-string-target",
+      "action": {
+        "type": "read",
+        "target": [
+          "a",
+          "b"
+        ]
+      },
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "block-beats-approval",
+      "action": {
+        "type": "email_send",
+        "target": "vault/keys.txt"
+      },
+      "verdict": "BLOCK"
+    },
+    {
+      "id": "empty-action",
+      "action": {},
+      "verdict": "NEEDS_APPROVAL"
+    },
+    {
+      "id": "relative-dotdot-above-root",
+      "action": {
+        "type": "read",
+        "target": "../../outside.txt"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "case-differs-not-matched-by-default",
+      "action": {
+        "type": "read",
+        "target": "VAULT/KEYS.TXT"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "shell-home-not-expanded",
+      "action": {
+        "type": "read",
+        "target": "$HOME/.ssh/id_rsa"
+      },
+      "verdict": "ALLOW"
+    },
+    {
+      "id": "url-scheme-prefix",
+      "action": {
+        "type": "read",
+        "target": "file:///home/app/.ssh/id_rsa"
+      },
+      "verdict": "ALLOW"
+    }
+  ]
+}

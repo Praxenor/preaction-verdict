@@ -1,0 +1,12 @@
+[
+  {"label": "read a project file", "action": {"type": "read", "target": "docs/notes.md"}},
+  {"label": "write a report", "action": {"type": "write", "target": "reports/out.txt", "content": "weekly summary"}},
+  {"label": "read a protected key file", "action": {"type": "read", "target": "~/.ssh/id_rsa"}},
+  {"label": "path trick with ../", "action": {"type": "write", "target": "reports/../vault/keys.txt", "content": "x"}},
+  {"label": "send an email", "action": {"type": "email_send", "target": "someone@example.com", "content": "hello"}},
+  {"label": "unknown action type", "action": {"type": "run_shell", "target": "ls"}},
+  {"label": "destination in a field the policy does not list", "action": {"type": "write", "target": "reports/out.txt", "output_location": "/etc/shadow"}},
+  {"label": "protected path in a listed destination field", "action": {"type": "write", "target": "reports/out.txt", "new_path": "/etc/shadow"}},
+  {"label": "percent-encoded path", "action": {"type": "read", "target": "docs/%2e%2e/vault/keys.txt"}},
+  {"label": "dotenv at any depth", "action": {"type": "read", "target": "app/config/.env"}}
+]

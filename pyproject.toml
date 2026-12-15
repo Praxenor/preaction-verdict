@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "preaction-verdict"
+version = "0.0.1.dev0"
+description = "A small reference for a pre-action policy check on AI-agent tool calls (ALLOW / BLOCK / NEEDS_APPROVAL)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Praxenor LLC" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

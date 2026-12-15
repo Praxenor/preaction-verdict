@@ -1,0 +1,25 @@
+{
+  "name": "example policy (teaching sample; replace the paths with your own)",
+  "types": {
+    "read": "ALLOW",
+    "write": "ALLOW",
+    "delete": "NEEDS_APPROVAL",
+    "email_send": "NEEDS_APPROVAL",
+    "http_post": "NEEDS_APPROVAL"
+  },
+  "unknown_type_verdict": "NEEDS_APPROVAL",
+  "destination_fields": ["target", "dest", "destination", "to", "new_path", "target_path"],
+  "ignored_fields": ["content"],
+  "unknown_field_verdict": "NEEDS_APPROVAL",
+  "suspicious_path_verdict": "NEEDS_APPROVAL",
+  "home_dir": "/home/app",
+  "case_insensitive": false,
+  "protected_paths": [
+    "~/.ssh",
+    "~/.aws/credentials",
+    "/etc/shadow",
+    "**/.env",
+    "vault/keys.txt",
+    "memory/core.md"
+  ]
+}
